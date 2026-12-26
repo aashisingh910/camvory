@@ -24,6 +24,9 @@ const navMenus: { label: string; href: string; groups: { title: string; links: N
     { title: "Illustrative case studies", links: [{ label: "Store journey", to: "/case-studies/store-journey" }, { label: "Public-space flow", to: "/case-studies/public-space-flow" }] },
     { title: "Help", links: [{ label: "FAQs", href: "#faq" }, { label: "All guides & stories", href: "#journal" }] },
   ] },
+  { label: "Company", href: "/about", groups: [
+    { title: "Company", links: [{ label: "About the company", to: "/about" }] },
+  ] },
 ];
 
 export const places = [
@@ -100,6 +103,7 @@ export function SiteFooter() {
             </div>
             <nav className="footer-col" aria-label="Platform">
               <h4>Platform</h4>
+              <Link to="/about">About the company</Link>
               <a href={a("#positioning")}>Why CAMVORY</a>
               <a href={a("#platform")}>Capabilities</a>
               <Link to="/solutions/use-case/footfall-analytics">Use cases</Link>

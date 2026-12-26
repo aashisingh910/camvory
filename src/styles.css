@@ -1815,3 +1815,10 @@ button.ld-tr:hover { background: color-mix(in oklch, oklch(0.9 0.06 160) 40%, tr
 @media (max-width: 640px) { .ep-hero-split { grid-template-columns: 1fr; } .ep-hero-split .ep-photo { width: 180px; } }
 
 .sp-hero-img.is-small { width: min(100%, 260px); justify-self: center; align-self: center; }
+
+/* About the company: presentation viewer */
+.about-deck { width: min(1100px, calc(100% - 48px)); margin: 0 auto 72px; }
+.about-slide { display: block; width: 100%; height: auto; border: 1px solid var(--line-soft); border-radius: 14px; }
+.about-controls, .about-downloads { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin-top: 18px; }
+.about-controls button { cursor: pointer; }
+.about-controls button:disabled { cursor: default; opacity: .45; }

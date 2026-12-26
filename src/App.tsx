@@ -6,6 +6,7 @@ import FootfallAccuracyGuide from "./routes/insights.ai-footfall-accuracy";
 import StoreJourneyCaseStudy from "./routes/case-studies.store-journey";
 import PublicSpaceFlowCaseStudy from "./routes/case-studies.public-space-flow";
 import SolutionPage from "./components/SolutionPage";
+import About from "./routes/about";
 import { ContactPage } from "./components/EnquiryPages";
 import { ResearchDetail, ResearchIndex } from "./components/ResearchViews";
 
@@ -131,6 +132,10 @@ export function AppRoutes() {
             <ResearchDetail />
           </PageMetadata>
         }
+      />
+      <Route
+        path="/about"
+        element={<PageMetadata title="About the company | CAMVORY AI" description="About CAMVORY AI, with our company presentation to browse or download."><About /></PageMetadata>}
       />
       <Route
         path="/contact"

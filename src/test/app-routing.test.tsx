@@ -14,6 +14,7 @@ describe("App routing", () => {
     ["/insights/ai-footfall-accuracy", "A footfall count is only as good"],
     ["/case-studies/store-journey", "From entrance totals to a clearer view"],
     ["/case-studies/public-space-flow", "A thoughtful way to plan visitor flow"],
+    ["/about", "Your cameras already see it."],
   ])("renders the page for %s", (path, heading) => {
     render(<MemoryRouter initialEntries={[path]}><AppRoutes /></MemoryRouter>);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(heading);
