@@ -7,6 +7,10 @@ import StoreJourneyCaseStudy from "./routes/case-studies.store-journey";
 import PublicSpaceFlowCaseStudy from "./routes/case-studies.public-space-flow";
 import SolutionPage from "./components/SolutionPage";
 import About from "./routes/about";
+import Industries from "./routes/industries";
+import Faq from "./routes/faq";
+import Dashboard from "./routes/dashboard";
+import { BlogIndex, BlogPost } from "./routes/blog";
 import { ContactPage } from "./components/EnquiryPages";
 import { ResearchDetail, ResearchIndex } from "./components/ResearchViews";
 
@@ -140,6 +144,26 @@ export function AppRoutes() {
       <Route
         path="/contact"
         element={<PageMetadata title="Contact & book a demo | CAMVORY AI" description="Contact CAMVORY AI or book a demo to see retail analytics on your own cameras."><ContactPage /></PageMetadata>}
+      />
+      <Route
+        path="/industries"
+        element={<PageMetadata title="Industries & solutions | CAMVORY AI" description="People counting, queue, occupancy and visitor analytics for every industry, from retail to airports."><Industries /></PageMetadata>}
+      />
+      <Route
+        path="/blog"
+        element={<PageMetadata title="Blog | CAMVORY AI" description="Practical articles on footfall, queues, staff exclusion and visitor analytics."><BlogIndex /></PageMetadata>}
+      />
+      <Route
+        path="/blog/:slug"
+        element={<PageMetadata title="Blog | CAMVORY AI" description="An article from the CAMVORY AI blog."><BlogPost /></PageMetadata>}
+      />
+      <Route
+        path="/faq"
+        element={<PageMetadata title="FAQs | CAMVORY AI" description="Answers on camera compatibility, footfall counting, integrations and privacy."><Faq /></PageMetadata>}
+      />
+      <Route
+        path="/dashboard"
+        element={<PageMetadata title="Dashboard | CAMVORY AI" description="The CAMVORY AI dashboard for cameras, alerts and store performance."><Dashboard /></PageMetadata>}
       />
       <Route path="/book-demo" element={<Navigate to="/contact" replace />} />
       <Route

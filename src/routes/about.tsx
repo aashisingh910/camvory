@@ -1,4 +1,4 @@
-import { useState, type KeyboardEvent } from "react";
+import { useEffect, useState, type KeyboardEvent } from "react";
 import { ArrowLeft, ArrowRight, Download, FileText } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
@@ -45,9 +45,18 @@ const slideTitles = [
 
 const slideSrc = (index: number) => `/company/slides/slide-${String(index + 1).padStart(2, "0")}.jpg`;
 
+const facts = [
+  { title: "What we do", text: "We turn the CCTV you already have into footfall, queue, occupancy and behaviour insight." },
+  { title: "Who it is for", text: "Retail stores, marts and malls, warehouses, security teams and busy public spaces." },
+  { title: "Where we work", text: "Canada, India, the United States, London and the UAE." },
+];
+
 export default function About() {
   const [current, setCurrent] = useState(0);
   const last = slideTitles.length - 1;
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   const go = (index: number) => setCurrent(Math.min(last, Math.max(0, index)));
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key === "ArrowLeft") go(current - 1);
@@ -55,17 +64,30 @@ export default function About() {
   };
 
   return (
-    <main className="story-site ep-site">
+    <main className="story-site co-site">
       <SiteHeader />
 
-      <section className="ep-hero">
-        <p className="eyebrow"><span className="eyebrow-line" /> ABOUT THE COMPANY</p>
-        <h1>Your cameras already see it.<br /><em>We make it count.</em></h1>
-        <p className="ep-lede">
-          CAMVORY AI turns the CCTV you already have into retail intelligence, without replacing your camera infrastructure. Browse our company presentation below.
-        </p>
+      <section className="co-hero">
+        <div className="co-hero-inner">
+          <div>
+            <p className="co-kicker">ABOUT THE COMPANY</p>
+            <h1>Your cameras already see it.<br /><em>We make it count.</em></h1>
+            <p>CAMVORY AI INC. turns existing CCTV into retail intelligence, without replacing your camera infrastructure.</p>
+          </div>
+          <img src="/photos/ops-briefing.webp" alt="Back-office screens showing live store camera views" width={1344} height={756} />
+        </div>
       </section>
 
+      <section className="co-facts">
+        {facts.map((fact) => (
+          <article key={fact.title}>
+            <h2>{fact.title}</h2>
+            <p>{fact.text}</p>
+          </article>
+        ))}
+      </section>
+
+      <h2 className="co-deck-title">Our company presentation</h2>
       <section className="about-deck" aria-label="Company presentation" onKeyDown={onKeyDown}>
         <img className="about-slide" src={slideSrc(current)} alt={`Slide ${current + 1}: ${slideTitles[current]}`} width={1280} height={720} />
         <div className="about-controls">

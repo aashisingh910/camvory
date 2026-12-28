@@ -1,4 +1,4 @@
-const journeyCover = "/pages/58.png";
+const journeyCover = "/photos/floor-heatmap.webp";
 import { MarketingStoryPage, type MarketingStorySection } from "@/lib/marketing-story-page";
 
 const sections: MarketingStorySection[] = [
@@ -51,9 +51,9 @@ export default function StoreJourneyCaseStudy() {
       title="From entrance totals to a clearer view of the store journey."
       introduction="A planning scenario for a multi-department retailer asking which parts of its floor visitors reach, where they pause and where the journey turns back."
       image={journeyCover}
-      imageAlt="A store analytics dashboard with zone heatmaps, dwell time and movement patterns beside validated camera views."
-      imageWidth={374}
-      imageHeight={331}
+      imageAlt="Store floor with an activity zone around a denim display"
+      imageWidth={1344}
+      imageHeight={756}
       imageCaption="Illustrative visual: visitor paths are represented as anonymous movement patterns."
       notice="Illustrative workflow only — this is not a named client deployment or a published performance result."
       sections={sections}

@@ -1,4 +1,4 @@
-const entryImage = "/pages/20.png";
+const entryImage = "/photos/live-footfall.webp";
 import { MarketingStoryPage, type MarketingStorySection } from "@/lib/marketing-story-page";
 
 const sections: MarketingStorySection[] = [
@@ -58,9 +58,9 @@ export default function FootfallCountingGuide() {
       title="A footfall counter closes the gap between a busy store and a clear decision."
       introduction="See how modern people counting can move beyond a doorway total—covering peak periods, supported in-store zones and store-to-store comparisons, while keeping camera fit and validation in view."
       image={entryImage}
-      imageAlt="A visitor crosses a retail-store entrance beneath an existing CCTV camera, with a subtle counting line marking the doorway."
-      imageWidth={800}
-      imageHeight={450}
+      imageAlt="Store entrance with in, out and total counts updating"
+      imageWidth={507}
+      imageHeight={336}
       imageCaption="A counting line is only useful when the entrance view is clear and validated."
       sections={sections}
       closing={<p>Start with the questions your store team needs answered, then assess whether existing camera views can support them.</p>}

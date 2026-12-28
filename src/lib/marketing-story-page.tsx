@@ -21,6 +21,7 @@ type MarketingStoryPageProps = {
   notice?: string;
   sections: readonly MarketingStorySection[];
   closing: ReactNode;
+  back?: { to: string; label: string };
 };
 
 export function MarketingStoryPage({
@@ -35,14 +36,15 @@ export function MarketingStoryPage({
   notice,
   sections,
   closing,
+  back = { to: "/#journal", label: "Back to Guides & Stories" },
 }: MarketingStoryPageProps) {
   return (
     <main className="story-site">
       <SiteHeader />
 
       <article className="story-article">
-        <Link className="story-back-link" to="/#journal">
-          <ArrowLeft size={15} aria-hidden="true" /> Back to Guides &amp; Stories
+        <Link className="story-back-link" to={back.to}>
+          <ArrowLeft size={15} aria-hidden="true" /> {back.label}
         </Link>
         <div className="story-intro">
           <p className="story-kicker"><BookOpen size={15} aria-hidden="true" /> {category}</p>

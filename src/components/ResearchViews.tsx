@@ -1,3 +1,4 @@
+import ResearchArt from "./ResearchArt";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { useMemo, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -44,9 +45,14 @@ export function ResearchIndex() {
   return (
     <Shell>
       <section className="rs-hero">
-        <p className="story-kicker"><BookOpen size={15} aria-hidden="true" /> OUR RESEARCH</p>
-        <h1>The science behind<br /><em>every count.</em></h1>
-        <img className="rs-banner" src="/pages/17.png" alt="Our research: innovating for a smarter tomorrow" loading="eager" />
+        <div className="rs-intro">
+          <div>
+            <p className="story-kicker"><BookOpen size={15} aria-hidden="true" /> OUR RESEARCH</p>
+            <h1>The science behind<br /><em>every count.</em></h1>
+            <p className="rs-lede">Tracking, camera health, privacy, queues, conversion and forecasting. Read a summary or open the full paper.</p>
+          </div>
+          <ResearchArt />
+        </div>
         <div className="rs-tools">
           <label className="rs-search"><Search size={16} aria-hidden="true" /><input type="search" placeholder="Search our research, methods, keywords" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search research papers" /></label>
           <div className="rs-filters" role="group" aria-label="Filter by topic">
@@ -127,19 +133,3 @@ export function ResearchDetail() {
 }
 
 /* ------------------------ Home page teaser section ----------------------- */
-export function ResearchTeaser() {
-  const featured = [researchPapers[0]!, researchPapers[5]!, researchPapers[7]!, researchPapers[10]!];
-  return (
-    <section className="research-section" id="research" aria-labelledby="research-title">
-      <div className="section-wrap">
-        <div className="section-intro">
-          <p className="eyebrow"><span className="eyebrow-line" /> OUR RESEARCH</p>
-          <h2 id="research-title">The science behind<br /><em>every count.</em></h2>
-          <p className="section-description">Technical work on tracking, camera health, privacy, queues, conversion and forecasting. Read the summary or open the full PDF.</p>
-        </div>
-        <div className="rs-grid rs-teaser-grid">{featured.map((p) => <PaperCard key={p.slug} paper={p} />)}</div>
-        <Link className="button button-primary rs-all" to="/research">Explore our research <ArrowRight size={16} /></Link>
-      </div>
-    </section>
-  );
-}

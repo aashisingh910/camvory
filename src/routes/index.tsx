@@ -8,14 +8,14 @@ import { submitEnquiry } from "@/lib/api";
 import coreCamImage from "@/assets/Gemini_Generated_Image_1cfdf20098412e27.png";
 import coreCamImage2 from "@/assets/Gemini_Generated_Image_2d24a8d0b9a51d40.png";
 import CapabilityMarquee from "@/components/CapabilityMarquee";
-import LiveDashboard from "@/components/LiveDashboard";
 import HeroFloaters from "@/components/HeroFloaters";
-import ProcessStepper from "@/components/ProcessStepper";
 import OutcomeSections from "@/components/OutcomeSections";
-import { ResearchTeaser } from "@/components/ResearchViews";
 import Flag from "@/components/Flags";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { LiveFlow } from "@/components/LiveFlow";
+import CustomerJourney from "@/components/CustomerJourney";
+import SpaceExplorer from "@/components/SpaceExplorer";
+import MonitorAlertAnalyse from "@/components/MonitorAlertAnalyse";
 import {
   Activity,
   Building2,
@@ -146,19 +146,8 @@ const marqueeItems = [
   { title: "Store intelligence", question: "Turn patterns into action", icon: ChartNoAxesCombined, tone: "oklch(0.62 0.13 182)" },
 ];
 
-const faqs = [
-  { question: "What is a footfall counter in retail?", answer: "It counts visitors crossing a configured entrance line. When compatible camera views support more analytics, teams can also review peak periods, selected zone activity, dwell patterns and configured queues. Sales conversion comparisons require compatible POS or sales data." },
-  { question: "Can I use my existing CCTV cameras for footfall counting?", answer: "Often, if the camera view, stream access, placement and quality meet the counting requirements. We assess each entrance and feed before confirming a site’s compatibility; some views may need adjustment or a different counting method." },
-  { question: "How accurate is AI footfall counting compared to infrared sensors?", answer: "There is no honest single figure for every store. Infrared sensors can work well for a straightforward doorway count; camera analytics can add supported in-store context. Compare both against the same entrances and traffic conditions, then validate the selected method on site." },
-  { question: "Can a footfall counter tell staff apart from customers?", answer: "Staff filtering may be possible when the camera view and an agreed configuration support it. Repeat-visitor or identity-based tracking is not assumed; any such method needs a separate privacy and legal review." },
-  { question: "Does footfall counting collect personal data?", answer: "Aggregate visitor counts and movement patterns do not require named profiles or facial recognition. What a camera deployment processes depends on its configuration and operating practices, so notices, access, retention and local requirements still need review." },
-  { question: "How long does it take to set up footfall counting?", answer: "Timing depends on camera access, the number of entrances, view suitability, network review and validation needs. A site survey is the right way to estimate a rollout; we avoid promising a fixed timeline before checking those factors." },
-  { question: "Can footfall data integrate with my POS or sales data?", answer: "It can be compared when the POS or sales source offers a suitable connection and the data can be matched at the agreed level. The available integration path depends on the system and the data your team can share." },
-  { question: "Does footfall counting work for stores with multiple entrances?", answer: "Yes, when every relevant entrance and exit has a suitable configured view and a consistent counting rule. The site review checks coverage, direction, missed feeds and how the combined count will be validated." },
-];
-
 const journalStories = [
-  { type: "FIELD GUIDE", title: "A footfall counter closes the gap between a busy store and a clear decision.", description: "How retail counting works, what existing CCTV can support, and how to validate a real store setup.", image: "/camvory-retail-store.webp", alt: "Contemporary fashion store with subtle computer-vision movement overlays.", to: "/insights/footfall-counting-guide" as const },
+  { type: "FIELD GUIDE", title: "A footfall counter closes the gap between a busy store and a clear decision.", description: "How retail counting works, what existing CCTV can support, and how to validate a real store setup.", image: "/photos/store-overview.webp", alt: "Clothing store floor with anonymous visitor outlines and a dwell zone", to: "/insights/footfall-counting-guide" as const },
   { type: "FIELD GUIDE", title: "What makes AI footfall counts accurate in real stores?", description: "A practical comparison of camera analytics and doorway sensors, from view angle to validation.", image: accuracyImage, alt: "Anonymous paths through a contemporary apparel store.", to: "/insights/ai-footfall-accuracy" as const },
   { type: "ILLUSTRATIVE CASE STUDY", title: "From entrance totals to a clearer store journey.", description: "An example retail workflow for reviewing zones, checkout areas, and changes worth testing.", image: journeyImage, alt: "An overhead retail floor with anonymous visitor paths.", to: "/case-studies/store-journey" as const },
   { type: "ILLUSTRATIVE CASE STUDY", title: "Planning visitor flow for a busy public space.", description: "A transparent scenario for camera views, occupancy rules, and anonymous arrival patterns.", image: publicFlowImage, alt: "Visitors moving across a public-space entrance courtyard.", to: "/case-studies/public-space-flow" as const },
@@ -272,13 +261,14 @@ export default function Index() {
         <CapabilityMarquee items={marqueeItems} />
       </section>
 
+      <MonitorAlertAnalyse />
+
       <section className="positioning-section section-wrap" id="positioning">
         <div className="section-intro">
           <p className="eyebrow"><span className="eyebrow-line" /> A DIFFERENT KIND OF PLATFORM</p>
           <h2>Not another CCTV vendor.<br /><em>A better way to run retail.</em></h2>
           <p className="section-description">CAMVORY AI makes the camera infrastructure you already invested in useful for the decisions your teams make every day.</p>
         </div>
-        <LiveDashboard />
         <div className="positioning-grid">
           {positioningCards.map((card, index) => {
             const Icon = card.icon;
@@ -384,9 +374,9 @@ export default function Index() {
         </div>
       </section>
 
-      <OutcomeSections ctaHref={whatsappUrl} />
+      <CustomerJourney />
 
-      <ProcessStepper ctaHref={whatsappUrl} />
+      <OutcomeSections ctaHref={whatsappUrl} />
 
       <section className="journal-section" id="journal">
         <div className="section-wrap journal-inner">
@@ -416,8 +406,6 @@ export default function Index() {
         </div>
       </section>
 
-      <ResearchTeaser />
-
       <section className="insights-section section-wrap" id="insights">
         <div className="insights-heading">
           <div>
@@ -426,38 +414,11 @@ export default function Index() {
           </div>
           <p className="section-description">From retail stores and malls to exhibitions and temples, understand when visitors arrive, how they move and where time is spent—then use the patterns to shape service, space planning and operations.</p>
         </div>
-        <div className="insights-image-grid">
-          <article className="insight-image-card">
-            <img src="/camvory-fashion-journey.webp" alt="Anonymous movement paths through a contemporary fashion store" loading="lazy" width={1792} height={1008} />
-            <div className="insight-image-caption"><span>IN-STORE JOURNEYS</span><strong>See the paths behind the footfall.</strong></div>
-          </article>
-          <article className="insight-image-card">
-            <img src="/camvory-public-space-counting.webp" alt="Visitors moving through a public-space entrance with subtle anonymous counting overlays" loading="lazy" width={1792} height={1008} />
-            <div className="insight-image-caption"><span>OCCUPANCY & FLOW</span><strong>Make busy spaces easier to manage.</strong></div>
-          </article>
-        </div>
+        <SpaceExplorer />
         <div className="outcome-grid" aria-label="What visitor insights can support">
           <article><span>01 / CONVERSION</span><h3>Connect visits to outcomes</h3><p>Compare traffic with sales data where a compatible POS connection is available.</p></article>
           <article><span>02 / OPERATIONS</span><h3>Plan around real demand</h3><p>Use peak-hour and occupancy patterns to support staffing and crowd-flow decisions.</p></article>
           <article><span>03 / EXPERIENCE</span><h3>Improve the in-store journey</h3><p>Spot busy queues, underused areas and patterns worth exploring with your team.</p></article>
-        </div>
-      </section>
-
-      <section className="faq-section" id="faq">
-        <div className="section-wrap faq-inner">
-          <div className="faq-heading">
-            <p className="eyebrow"><span className="eyebrow-line" /> CLEAR ANSWERS, BEFORE YOU START</p>
-            <h2>Frequently asked<br /><em>questions.</em></h2>
-            <p className="section-description">A practical overview of camera compatibility, visitor counting, integrations and privacy.</p>
-          </div>
-          <div className="faq-list">
-            {faqs.map((item) => (
-              <details className="faq-item" key={item.question}>
-                <summary>{item.question}<span aria-hidden="true"><ArrowDown size={16} /></span></summary>
-                <p>{item.answer}</p>
-              </details>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -485,7 +446,8 @@ export default function Index() {
             </div>
             <button className="button button-primary contact-submit" type="submit">Prepare WhatsApp enquiry <ArrowUpRight size={16} /></button>
             {contactStatus && <p className={`contact-status${whatsappDraftUrl ? " is-ready" : " is-error"}`} role={whatsappDraftUrl ? "status" : "alert"}>{contactStatus}</p>}
-            {whatsappDraftUrl && <a className="button button-secondary whatsapp-draft-link" href={whatsappDraftUrl} target="_blank" rel="noreferrer">Review and send in WhatsApp <ArrowUpRight size={15} /></a>}
+            {whatsappDraftUrl && <a className="button button-secondary whatsapp-draft-link" href={whatsappDraftUrl} target="_blank" rel="noreferrer">Send on WhatsApp India <ArrowUpRight size={15} /></a>}
+            {whatsappDraftUrl && <a className="button button-secondary whatsapp-draft-link" href={whatsappDraftUrl.replace(`wa.me/91${phoneNumber}?`, "wa.me/16473919901?")} target="_blank" rel="noreferrer">Send on WhatsApp Canada <ArrowUpRight size={15} /></a>}
             <p className="contact-form-note">Nothing is sent or saved when you submit this form. You choose whether to open WhatsApp and send the message.</p>
           </form>
         </div>

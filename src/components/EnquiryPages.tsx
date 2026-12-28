@@ -6,6 +6,7 @@ import { submitEnquiry } from "@/lib/api";
 
 const WA = "919219151029";
 const EMAIL = "priyank.bhati@camvory.ai";
+const WA_CANADA = "16473919901";
 const PHONE_TEXT = "647-391-9901";
 const PHONE_TEL = "+16473919901";
 
@@ -24,7 +25,8 @@ function ContactCards() {
     <aside className="ep-cards" aria-label="Contact details">
       <a className="ep-card ep-card-hl" href={`mailto:${EMAIL}`}><Mail size={20} aria-hidden="true" /><span><small>Email</small><strong>{EMAIL}</strong></span></a>
       <a className="ep-card ep-card-hl" href={`tel:${PHONE_TEL}`}><Phone size={20} aria-hidden="true" /><span><small>Phone</small><strong>{PHONE_TEXT}</strong></span></a>
-      <a className="ep-card" href={`https://wa.me/${WA}?text=${encodeURIComponent("Hi CAMVORY AI, I’d like to talk.")}`} target="_blank" rel="noreferrer"><MessageCircle size={20} aria-hidden="true" /><span><small>WhatsApp</small><strong>Message us</strong></span></a>
+      <a className="ep-card" href={`https://wa.me/${WA}?text=${encodeURIComponent("Hi CAMVORY AI, I’d like to talk.")}`} target="_blank" rel="noreferrer"><MessageCircle size={20} aria-hidden="true" /><span><small>WhatsApp India</small><strong>Message us</strong></span></a>
+      <a className="ep-card" href={`https://wa.me/${WA_CANADA}?text=${encodeURIComponent("Hi CAMVORY AI, I’d like to talk.")}`} target="_blank" rel="noreferrer"><MessageCircle size={20} aria-hidden="true" /><span><small>WhatsApp Canada</small><strong>Message us</strong></span></a>
       <div className="ep-card"><Building2 size={20} aria-hidden="true" /><span><small>Company</small><strong>CAMVORY AI INC.</strong></span></div>
       <p className="ep-note"><ShieldCheck size={16} aria-hidden="true" /> Visitor analytics are designed around anonymous counts and movement patterns, not facial recognition.</p>
     </aside>
@@ -78,7 +80,8 @@ function EnquiryForm() {
       </div>
       <button className="button button-primary contact-submit" type="submit" disabled={busy}>Send message <ArrowUpRight size={16} /></button>
       {status && <p className={`contact-status${ok ? " is-ready" : wa ? "" : " is-error"}`} role={ok ? "status" : "alert"}>{status}</p>}
-      {wa && <a className="button button-secondary whatsapp-draft-link" href={wa} target="_blank" rel="noreferrer">Review and send in WhatsApp <ArrowUpRight size={15} /></a>}
+      {wa && <a className="button button-secondary whatsapp-draft-link" href={wa} target="_blank" rel="noreferrer">Send on WhatsApp India <ArrowUpRight size={15} /></a>}
+      {wa && <a className="button button-secondary whatsapp-draft-link" href={wa.replace(`wa.me/${WA}?`, `wa.me/${WA_CANADA}?`)} target="_blank" rel="noreferrer">Send on WhatsApp Canada <ArrowUpRight size={15} /></a>}
     </form>
   );
 }

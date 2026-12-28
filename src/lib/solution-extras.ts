@@ -6,7 +6,7 @@ export type SolutionExtra = {
   considerations: string[];
 };
 
-const generic = (what: string) => [
+export const generic = (what: string) => [
   { title: "Review your camera views", text: `We check which existing CCTV views suit ${what}, such as entrances, aisles, counters or queue areas.` },
   { title: "Configure zones and lines", text: "Counting lines, zones and queue areas are drawn on the views you already have. No new hardware is required." },
   { title: "Validate on site", text: "Counts are compared with a manual check on your premises before your team relies on them." },
@@ -56,6 +56,44 @@ export const solutionExtras: Record<string, SolutionExtra> = {
     kpis: [k("Store ranking", "Footfall and dwell by location"), k("Peak alignment", "Busy periods across sites"), k("Camera status", "Online, offline or degraded"), k("Report schedule", "Summaries sent to owners")],
     steps: generic("a multi-store rollout"),
     considerations: ["Stores are compared fairly only when counting is validated at each site.", "A pilot at one or two stores is a sensible way to start.", "Scheduled summaries can go to leaders without a dashboard login."],
+  },
+  "traffic-index": {
+    overview: [
+      "A quiet week can be your store's problem or something every location is feeling. The traffic index reads each connected site against the average of your own sites, so the two are easier to tell apart.",
+      "It compares only the locations you have connected. It is not a market or industry benchmark, and it cannot tell you how other businesses are doing.",
+    ],
+    questions: ["Is this store down, or are all of them?", "Which sites are above or below your own average?", "Which site changed most since last week?", "Where should someone look first?"],
+    kpis: [k("Site index", "Each site against your average"), k("Week on week", "Movement since last week"), k("Outliers", "Sites far from the rest"), k("Estate trend", "All sites together")],
+    steps: generic("a traffic index"),
+    considerations: ["At least a few connected sites are needed for the average to mean much.", "Counting should be validated at each site before sites are compared.", "Opening hours, holidays and closures affect the index and should be noted."],
+  },
+  "gender-age-recognition": {
+    overview: ["Knowing who visits helps with range, staffing and campaigns. CAMVORY AI can estimate age band and gender as totals, where camera views support it and results are validated.", "No one is identified and no named profile is built."],
+    questions: ["What is the visitor mix by hour?", "Does it differ between stores?", "Did a campaign change who came?", "Which entrance draws which mix?"],
+    kpis: [k("Age-band share", "Estimated, in totals"), k("Gender mix", "Estimated, in totals"), k("Mix by hour", "How it shifts"), k("Campaign change", "Before and during")],
+    steps: generic("visitor mix"),
+    considerations: ["Check local law and post notices before switching this on.", "Estimates are not suitable for decisions about individuals.", "Views and lighting affect quality, so validate on site."],
+  },
+  "storefront-analytics": {
+    overview: ["A window is meant to turn passers-by into visitors, yet most teams never measure it. With a view of the frontage, CAMVORY AI compares people passing, stopping and entering.", "That makes a display change something you can test."],
+    questions: ["How many people pass?", "How many stop?", "How many come in?", "Did the new window help?"],
+    kpis: [k("Passers-by", "Along the frontage"), k("Window stops", "Pauses at the display"), k("Capture rate", "Entries from passers-by"), k("Change", "Before and after")],
+    steps: generic("storefront measurement"),
+    considerations: ["The camera must see the frontage and doorway.", "Weather and street events affect traffic.", "Check rules for filming public space."],
+  },
+  "real-time-occupancy": {
+    overview: ["Knowing how full a space is helps with comfort, safety and staffing. CAMVORY AI keeps a running count from your entrance views and warns as you near your own limit.", "Teams can check it from a phone, tablet or laptop."],
+    questions: ["How many are inside now?", "Are we near our limit?", "When are we fullest?", "Which site is busiest?"],
+    kpis: [k("Inside now", "Entries minus exits"), k("Limit alerts", "Approaching your threshold"), k("Peak occupancy", "Highest of the day"), k("Areas", "By space")],
+    steps: generic("occupancy"),
+    considerations: ["Every entrance and exit needs to be covered.", "The figure is an estimate, not a legal head count.", "Reset and validate regularly."],
+  },
+  "staff-exclusion": {
+    overview: ["Your team crosses the entrance all day. If each trip counts as a customer, footfall looks higher and conversion looks lower than it is.", "CAMVORY AI filters staff where the camera view and setup allow, and the result should be checked on site."],
+    questions: ["How much of our count is staff?", "What is customer footfall?", "How does conversion change without staff?", "Is the filtering holding up?"],
+    kpis: [k("Raw entries", "Everyone counted"), k("Staff trips", "Filtered where possible"), k("Customer entries", "What remains"), k("Filtered share", "Watch for jumps")],
+    steps: generic("staff filtering"),
+    considerations: ["Filtering is not perfect and depends on the view.", "Validate with manual checks.", "Tell staff what is measured."],
   },
   "sales-context": {
     overview: [
