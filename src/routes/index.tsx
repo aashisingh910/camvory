@@ -44,9 +44,9 @@ import {
 } from "lucide-react";
 import { contactEnquirySchema } from "@/lib/contact-enquiry";
 
-const phoneNumber = "9219151029";
-const quoteUrl = `https://wa.me/91${phoneNumber}?text=${encodeURIComponent("Hi CAMVORY AI, I’d like a quote.")}`;
-const whatsappUrl = `https://wa.me/91${phoneNumber}?text=${encodeURIComponent("Hi CAMVORY AI, I’d like to book a demo.")}`;
+const phoneNumber = "16473919901";
+const quoteUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent("Hi CAMVORY AI, I’d like a quote.")}`;
+const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent("Hi CAMVORY AI, I’d like to book a demo.")}`;
 
 const positioningCards = [
   {
@@ -203,7 +203,7 @@ export default function Index() {
       `Enquiry: ${message}`,
     ].filter(Boolean).join("\n");
 
-    setWhatsappDraftUrl(`https://wa.me/91${phoneNumber}?text=${encodeURIComponent(enquiry)}`);
+    setWhatsappDraftUrl(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(enquiry)}`);
     setContactStatus("Sending your enquiry…");
     const saved = await submitEnquiry({ name, email, organization, phone, space, locations, message, website: String(formData.get("website") ?? "") });
     if (saved.ok) {
@@ -446,8 +446,7 @@ export default function Index() {
             </div>
             <button className="button button-primary contact-submit" type="submit">Prepare WhatsApp enquiry <ArrowUpRight size={16} /></button>
             {contactStatus && <p className={`contact-status${whatsappDraftUrl ? " is-ready" : " is-error"}`} role={whatsappDraftUrl ? "status" : "alert"}>{contactStatus}</p>}
-            {whatsappDraftUrl && <a className="button button-secondary whatsapp-draft-link" href={whatsappDraftUrl} target="_blank" rel="noreferrer">Send on WhatsApp India <ArrowUpRight size={15} /></a>}
-            {whatsappDraftUrl && <a className="button button-secondary whatsapp-draft-link" href={whatsappDraftUrl.replace(`wa.me/91${phoneNumber}?`, "wa.me/16473919901?")} target="_blank" rel="noreferrer">Send on WhatsApp Canada <ArrowUpRight size={15} /></a>}
+            {whatsappDraftUrl && <a className="button button-secondary whatsapp-draft-link" href={whatsappDraftUrl} target="_blank" rel="noreferrer">Send on WhatsApp <ArrowUpRight size={15} /></a>}
             <p className="contact-form-note">Nothing is sent or saved when you submit this form. You choose whether to open WhatsApp and send the message.</p>
           </form>
         </div>

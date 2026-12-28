@@ -1,14 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowDown, ArrowUpRight, Building2, FileText, Mail, MapPin, MessageCircle, Phone, Send, ShieldCheck } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Building2, FileText, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import Flag from "@/components/Flags";
 import { solutionPages, solutionPath } from "@/lib/solution-pages";
 
-const phoneNumber = "9219151029";
-const quoteUrl = `https://wa.me/91${phoneNumber}?text=${encodeURIComponent("Hi CAMVORY AI, I’d like a quote.")}`;
-const whatsappUrl = `https://wa.me/91${phoneNumber}?text=${encodeURIComponent("Hi CAMVORY AI, I’d like to talk.")}`;
+const phoneNumber = "16473919901";
+const quoteUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent("Hi CAMVORY AI, I’d like a quote.")}`;
+const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent("Hi CAMVORY AI, I’d like to talk.")}`;
 
-const canadaWhatsappUrl = `https://wa.me/16473919901?text=${encodeURIComponent("Hi CAMVORY AI, I’d like to talk.")}`;
 
 type NavLinkItem = { label: string; href?: string; to?: string };
 const navMenus: { label: string; href: string; groups: { title: string; links: NavLinkItem[] }[] }[] = [
@@ -17,18 +16,19 @@ const navMenus: { label: string; href: string; groups: { title: string; links: N
     { title: "Our approach", links: [{ label: "See more · Know more · Do more", href: "#approach" }, { label: "Why vision intelligence", href: "#why" }] },
   ] },
   { label: "Solutions", href: "#platform", groups: [
-    { title: "By industry", links: [...solutionPages.filter((p) => p.group === "industry").map((p) => ({ label: p.name, to: solutionPath(p) })), { label: "All industries", to: "/industries" }] },
+    
     { title: "By use case", links: [{ label: "People counting", to: "/solutions/use-case/footfall-analytics" }, { label: "Queue management", to: "/solutions/use-case/queue-occupancy" }, { label: "Gender & age recognition", to: "/solutions/use-case/gender-age-recognition" }, { label: "Heatmap & zone analytics", to: "/solutions/use-case/heatmaps-dwell" }, { label: "Storefront analytics", to: "/solutions/use-case/storefront-analytics" }, { label: "Real-time occupancy", to: "/solutions/use-case/real-time-occupancy" }, { label: "Staff exclusion", to: "/solutions/use-case/staff-exclusion" }, { label: "Traffic index", to: "/solutions/use-case/traffic-index" }, { label: "Multi-store view", to: "/solutions/use-case/multi-store-view" }, { label: "Sales context", to: "/solutions/use-case/sales-context" }] },
     { title: "By role", links: [{ label: "Operations", to: "/solutions/role/operations" }, { label: "Merchandising", to: "/solutions/role/merchandising" }, { label: "Marketing & growth", to: "/solutions/role/marketing-growth" }, { label: "Owners & leaders", to: "/solutions/role/owners-leaders" }] },
   ] },
   { label: "Resources", href: "#journal", groups: [
-    { title: "Our research", links: [{ label: "Explore our research", to: "/research" }, { label: "Tracking & footfall accuracy", to: "/research/multi-object-tracking-footfall" }, { label: "Privacy by design", to: "/research/privacy-by-design" }] },
+    { title: "Our research", links: [{ label: "Explore our research", to: "/research" }] },
     { title: "Guides", links: [{ label: "Footfall counting guide", to: "/insights/footfall-counting-guide" }, { label: "AI footfall accuracy", to: "/insights/ai-footfall-accuracy" }] },
     { title: "Illustrative case studies", links: [{ label: "Store journey", to: "/case-studies/store-journey" }, { label: "Public-space flow", to: "/case-studies/public-space-flow" }] },
     { title: "Help", links: [{ label: "All guides & stories", href: "#journal" }] },
   ] },
   { label: "Company", href: "/about", groups: [
     { title: "Company", links: [{ label: "About the company", to: "/about" }, { label: "Blog", to: "/blog" }, { label: "FAQs", to: "/faq" }] },
+    { title: "Industries we cover", links: [...solutionPages.filter((p) => p.group === "industry").map((p) => ({ label: p.name, to: solutionPath(p) })), { label: "All industries", to: "/industries" }] },
   ] },
 ];
 
@@ -152,6 +152,12 @@ export function SiteFooter() {
               <a className="wordmark footer-wordmark" href={home ? "#top" : "/"} aria-label="CAMVORY AI home"><span>CAMVORY</span><span className="wordmark-ai">AI</span></a>
               <p>Retail intelligence from the cameras you already have. Anonymous footfall, dwell and flow insight for stores and public spaces.</p>
               <Link className="footer-cta" to="/contact">Contact us <ArrowUpRight size={15} /></Link>
+              <ul className="footer-badges" aria-label="Certifications and recognition">
+            <li><img src="/badges/aws-partner.webp" alt="AWS Partner: Solution Provider" loading="lazy" /></li>
+            <li><img src="/badges/g2-fastest-implementation.webp" alt="G2 Spring 2025: Fastest Implementation" loading="lazy" /></li>
+            <li><img src="/badges/goodfirms-ai.webp" alt="Goodfirms: Top Artificial Intelligence Company" loading="lazy" /></li>
+            <li><img src="/badges/iso-27001.webp" alt="ISO 27001 certified" loading="lazy" /></li>
+          </ul>
             </div>
             <nav className="footer-col" aria-label="Platform">
               <h4>Platform</h4>
@@ -178,13 +184,11 @@ export function SiteFooter() {
             <div className="footer-col" aria-label="Contact">
               <h4>Contact</h4>
               <a href={quoteUrl} target="_blank" rel="noreferrer"><FileText size={15} aria-hidden="true" /> Get quote</a>
-              <a href={whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={15} aria-hidden="true" /> WhatsApp India</a>
-              <a href={canadaWhatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={15} aria-hidden="true" /> WhatsApp Canada</a>
+              <a href={whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={15} aria-hidden="true" /> WhatsApp us</a>
               <a className="footer-hl" href="mailto:priyank.bhati@camvory.ai"><Mail size={15} aria-hidden="true" /> priyank.bhati@camvory.ai</a>
               <a className="footer-hl" href="tel:+16473919901"><Phone size={15} aria-hidden="true" /> 647-391-9901</a>
               <span className="footer-co"><Building2 size={15} aria-hidden="true" /> CAMVORY AI INC.</span>
               <Link to="/contact"><Send size={15} aria-hidden="true" /> Send an enquiry</Link>
-              <span className="footer-note"><ShieldCheck size={14} /> Aggregate counts, no facial recognition required</span>
             </div>
           </div>
           <div className="footer-regions">

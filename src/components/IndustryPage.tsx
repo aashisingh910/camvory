@@ -5,7 +5,7 @@ import { useCycle, useTick } from "@/components/UseCasePage";
 import { industryDetails, industryExtras, industryMore, industryPanels } from "@/lib/industry-details";
 import { solutionPages, solutionPath, type SolutionPageData } from "@/lib/solution-pages";
 
-const quoteUrl = "https://wa.me/919219151029?text=Hi%20CAMVORY%20AI%2C%20I%E2%80%99d%20like%20a%20quote.";
+const quoteUrl = "https://wa.me/16473919901?text=Hi%20CAMVORY%20AI%2C%20I%E2%80%99d%20like%20a%20quote.";
 
 /** By-industry pages: a walk through the space itself. */
 function Walk({ page }: { page: SolutionPageData }) {

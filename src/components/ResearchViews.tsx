@@ -5,7 +5,7 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Download, ExternalLink, FileText, FlaskConical, Search, ShieldCheck, UserRound } from "lucide-react";
 import { AUTHOR, SERIES_DATE, getPaper, paperNumber, pdfUrl, researchPapers, researchTopics, type ResearchPaper, type ResearchTopic } from "@/lib/research-papers";
 
-const quoteUrl = "https://wa.me/919219151029?text=Hi%20CAMVORY%20AI%2C%20I%E2%80%99d%20like%20a%20quote.";
+const quoteUrl = "https://wa.me/16473919901?text=Hi%20CAMVORY%20AI%2C%20I%E2%80%99d%20like%20a%20quote.";
 
 function Shell({ children }: { children: ReactNode }) {
   return (

@@ -25,7 +25,7 @@ export function useCycle(length: number, ms: number) {
   return [picked ?? tick % length, setPicked] as const;
 }
 
-const quoteUrl = "https://wa.me/919219151029?text=Hi%20CAMVORY%20AI%2C%20I%E2%80%99d%20like%20a%20quote.";
+const quoteUrl = "https://wa.me/16473919901?text=Hi%20CAMVORY%20AI%2C%20I%E2%80%99d%20like%20a%20quote.";
 
 /* One live panel per page. They share the same card, colours and type. */
 const zones = ["Window", "New in", "Denim", "Shoes", "Sale", "Display", "Fitting", "Till", "Back wall"];
