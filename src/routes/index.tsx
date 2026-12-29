@@ -13,6 +13,7 @@ import OutcomeSections from "@/components/OutcomeSections";
 import Flag from "@/components/Flags";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { LiveFlow } from "@/components/LiveFlow";
+import PlatformExplorer from "@/components/PlatformExplorer";
 import CustomerJourney from "@/components/CustomerJourney";
 import SpaceExplorer from "@/components/SpaceExplorer";
 import MonitorAlertAnalyse from "@/components/MonitorAlertAnalyse";
@@ -155,7 +156,6 @@ const journalStories = [
 
 export default function Index() {
   const [flippedCards, setFlippedCards] = useState<number[]>([]);
-  const [openCap, setOpenCap] = useState<number | null>(null);
   const [contactStatus, setContactStatus] = useState("");
   const [whatsappDraftUrl, setWhatsappDraftUrl] = useState("");
 
@@ -338,38 +338,7 @@ export default function Index() {
             <p className="section-description">A connected set of capabilities that helps your teams understand traffic, store-space usage, and what is happening across locations.</p>
           </div>
           <LiveFlow />
-          <div className="capabilities-grid is-compact">
-            {capabilities.map((item, i) => {
-              const Icon = item.icon;
-              const open = openCap === i;
-              return (
-                <div className="capability-slot" key={item.number}>
-                  <article
-                    className={`capability-card${open ? " is-open" : ""}`}
-                    tabIndex={0}
-                    aria-expanded={open}
-                    onMouseEnter={canHover ? () => setOpenCap(i) : undefined}
-                    onMouseLeave={canHover ? () => setOpenCap(null) : undefined}
-                    onFocus={() => setOpenCap(i)}
-                    onBlur={() => setOpenCap((c) => (c === i ? null : c))}
-                    onClick={() => setOpenCap((c) => (c === i ? null : i))}
-                  >
-                    <div className="capability-card-top"><span className="capability-icon"><Icon size={21} /></span></div>
-                    <p className="capability-eyebrow">{item.eyebrow}</p>
-                    <h3>{item.title}</h3>
-                    <div className="capability-extra" aria-hidden={!open}>
-                      <div>
-                        <img className="capability-photo" src={`/pages/${53 + i}.png`} alt="" loading="lazy" />
-                        <p className="capability-description">{item.description}</p>
-                        <ul>{item.details.map((detail) => <li key={detail}><span />{detail}</li>)}</ul>
-                      </div>
-                    </div>
-                    <span className="capability-arrow" aria-hidden="true"><ArrowUpRight size={17} /></span>
-                  </article>
-                </div>
-              );
-            })}
-          </div>
+          <PlatformExplorer capabilities={capabilities} />
           <div className="platform-note"><ShieldCheck size={18} /><p>Analytics are applied to compatible camera views; behaviour insights such as heatmaps and dwell time are shown where validated.</p></div>
         </div>
       </section>

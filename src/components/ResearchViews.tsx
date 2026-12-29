@@ -1,9 +1,9 @@
 import ResearchArt from "./ResearchArt";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { useMemo, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Download, ExternalLink, FileText, FlaskConical, Search, ShieldCheck, UserRound } from "lucide-react";
-import { AUTHOR, SERIES_DATE, getPaper, paperNumber, pdfUrl, researchPapers, researchTopics, type ResearchPaper, type ResearchTopic } from "@/lib/research-papers";
+import { ArrowLeft, ArrowRight, BookOpen, Download, ExternalLink, FileText, FlaskConical, Footprints, Gauge, Route, ShieldCheck, Sparkles, TrendingUp, UserRound, type LucideIcon } from "lucide-react";
+import { SERIES_DATE, authorOf, getPaper, paperNumber, pdfUrl, thumbUrl, researchPapers, researchTopics, type ResearchPaper, type ResearchTopic } from "@/lib/research-papers";
 
 const quoteUrl = "https://wa.me/16473919901?text=Hi%20CAMVORY%20AI%2C%20I%E2%80%99d%20like%20a%20quote.";
 
@@ -17,17 +17,34 @@ function Shell({ children }: { children: ReactNode }) {
   );
 }
 
+/* Each topic has its own icon, shade and cover pattern. */
+const topicLooks: Record<ResearchTopic, { key: string; icon: LucideIcon; about: string }> = {
+  "Counting & tracking": { key: "count", icon: Footprints, about: "Doorways, multiple cameras, occupancy and overhead views." },
+  "Space & behaviour": { key: "space", icon: Route, about: "Dwell, queues and the paths shoppers take." },
+  "Measurement & operations": { key: "ops", icon: Gauge, about: "Camera health, shelves, checkout review, confidence and drift." },
+  "Privacy & trust": { key: "privacy", icon: ShieldCheck, about: "Privacy law in the design, and learning without moving footage." },
+  "Business impact": { key: "impact", icon: TrendingUp, about: "Conversion, staffing and testing store changes." },
+  "Emerging AI": { key: "ai", icon: Sparkles, about: "Vision\u2013language models, few labels and synthetic data." },
+};
+
+/** A small picture of the paper's first page. */
+function Cover({ paper }: { paper: ResearchPaper }) {
+  return <img className="lib-cover" src={thumbUrl(paper)} alt={`First page of ${paper.short}`} width={420} height={594} loading="lazy" />;
+}
+
 function PaperCard({ paper }: { paper: ResearchPaper }) {
   return (
-    <article className="rs-card">
-      <div className="rs-card-top"><span className="rs-no">{String(paper.no).padStart(2, "0")}</span><span className="rs-topic">{paper.topic}</span></div>
-      <h3><Link to={`/research/${paper.slug}`}>{paper.short}</Link></h3>
-      <p className="rs-card-title">{paper.title}</p>
-      <p className="rs-card-sum">{paper.problem}</p>
-      <div className="rs-card-meta"><FileText size={13} /> PDF · {paper.sizeMb.toFixed(1)} MB · {paperNumber(paper.no)}</div>
-      <div className="rs-card-actions">
-        <Link className="rs-btn primary" to={`/research/${paper.slug}`}>Read details <ArrowRight size={15} /></Link>
-        <a className="rs-btn" href={pdfUrl(paper)} target="_blank" rel="noreferrer">Open PDF <ExternalLink size={14} /></a>
+    <article className={`lib-card t-${topicLooks[paper.topic].key}`}>
+      <Cover paper={paper} />
+      <div className="lib-card-body">
+        <h3><Link to={`/research/${paper.slug}`}>{paper.short}</Link></h3>
+        <p>{paper.problem}</p>
+        <p className="lib-finding"><strong>Key finding</strong>{paper.findings[0]}</p>
+        <ul className="lib-tags">{paper.keywords.slice(0, 3).map((k) => <li key={k}>{k}</li>)}</ul>
+        <div className="lib-actions">
+          <Link to={`/research/${paper.slug}`}>Read details <ArrowRight size={13} /></Link>
+          <a href={pdfUrl(paper)} target="_blank" rel="noreferrer"><FileText size={13} /> PDF · {paper.sizeMb.toFixed(1)} MB</a>
+        </div>
       </div>
     </article>
   );
@@ -36,11 +53,7 @@ function PaperCard({ paper }: { paper: ResearchPaper }) {
 /* ------------------------------ /research ------------------------------ */
 export function ResearchIndex() {
   const [topic, setTopic] = useState<ResearchTopic | "All">("All");
-  const [query, setQuery] = useState("");
-  const list = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return researchPapers.filter((p) => (topic === "All" || p.topic === topic) && (!q || `${p.title} ${p.short} ${p.summary} ${p.keywords.join(" ")}`.toLowerCase().includes(q)));
-  }, [topic, query]);
+  const list = researchPapers.filter((p) => topic === "All" || p.topic === topic);
 
   return (
     <Shell>
@@ -49,20 +62,38 @@ export function ResearchIndex() {
           <div>
             <p className="story-kicker"><BookOpen size={15} aria-hidden="true" /> OUR RESEARCH</p>
             <h1>The science behind<br /><em>every count.</em></h1>
-            <p className="rs-lede">Tracking, camera health, privacy, queues, conversion and forecasting. Read a summary or open the full paper.</p>
+            <p className="rs-lede">{researchPapers.length} technical papers on tracking, camera health, privacy, queues, conversion and more. Read a summary or open the full paper.</p>
+            <p className="lib-note"><FlaskConical size={14} aria-hidden="true" /> Figures come from each paper's own experiments, many of them simulations. They are not measured field results.</p>
           </div>
           <ResearchArt />
         </div>
-        <div className="rs-tools">
-          <label className="rs-search"><Search size={16} aria-hidden="true" /><input type="search" placeholder="Search our research, methods, keywords" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search research papers" /></label>
-          <div className="rs-filters" role="group" aria-label="Filter by topic">
-            {(["All", ...researchTopics] as const).map((t) => <button key={t} type="button" className={topic === t ? "active" : ""} aria-pressed={topic === t} onClick={() => setTopic(t)}>{t}</button>)}
-          </div>
+        <div className="lib-topics" role="group" aria-label="Filter by topic">
+          {researchTopics.map((t) => {
+            const { key, icon: Icon, about } = topicLooks[t];
+            return (
+              <button key={t} type="button" className={`t-${key}`} aria-pressed={topic === t} onClick={() => setTopic(topic === t ? "All" : t)}>
+                <span><Icon size={17} aria-hidden="true" /></span>
+                <strong>{t}</strong>
+                <small>{about}</small>
+                <b>{researchPapers.filter((p) => p.topic === t).length} papers</b>
+              </button>
+            );
+          })}
         </div>
       </section>
-      <section className="rs-grid-wrap" aria-live="polite">
-        {list.length ? <div className="rs-grid">{list.map((p) => <PaperCard key={p.slug} paper={p} />)}</div> : <p className="rs-empty">Nothing in our research matches your search.</p>}
-      </section>
+      <div className="lib-library">
+        {researchTopics.map((t) => {
+          const papers = list.filter((p) => p.topic === t);
+          if (!papers.length) return null;
+          const { key, icon: Icon, about } = topicLooks[t];
+          return (
+            <section className={`lib-shelf t-${key}`} key={t} aria-label={t}>
+              <header><span><Icon size={18} aria-hidden="true" /></span><h2>{t}</h2><p>{about}</p></header>
+              <div className="lib-grid">{papers.map((p) => <PaperCard key={p.slug} paper={p} />)}</div>
+            </section>
+          );
+        })}
+      </div>
     </Shell>
   );
 }
@@ -82,18 +113,22 @@ export function ResearchDetail() {
   const idx = researchPapers.findIndex((p) => p.slug === paper.slug);
   const prev = researchPapers[idx - 1];
   const next = researchPapers[idx + 1];
+  const related = researchPapers.filter((p) => p.topic === paper.topic && p.slug !== paper.slug);
 
   return (
     <Shell>
-      <article className="rs-article">
+      <article className={`rs-article t-${topicLooks[paper.topic].key}`}>
         <Link className="story-back-link" to="/research"><ArrowLeft size={15} aria-hidden="true" /> Our research</Link>
-        <header className="rs-head">
-          <div className="rs-badges"><span className="rs-topic">{paper.topic}</span><span>{paperNumber(paper.no)}</span><span>{SERIES_DATE}</span></div>
-          <h1>{paper.title}</h1>
-          <p className="rs-author"><UserRound size={16} aria-hidden="true" /> <strong>{AUTHOR.name}</strong> · {AUTHOR.role}</p>
-          <div className="rs-actions">
-            <a className="button button-primary" href={url} target="_blank" rel="noreferrer">Open PDF <ExternalLink size={16} /></a>
-            <a className="button button-secondary" href={url} download={paper.file}>Download <Download size={16} /></a>
+        <header className="rs-head lib-head">
+          <Cover paper={paper} />
+          <div>
+            <div className="rs-badges"><span className="rs-topic">{paper.topic}</span><span>{paperNumber(paper.no)}</span><span>{SERIES_DATE}</span></div>
+            <h1>{paper.title}</h1>
+            <p className="rs-author"><UserRound size={15} aria-hidden="true" /> <strong>{authorOf(paper).name}</strong> · {authorOf(paper).role}</p>
+            <div className="rs-actions">
+              <a className="button button-primary" href={url} target="_blank" rel="noreferrer">Open PDF <ExternalLink size={16} /></a>
+              <a className="button button-secondary" href={url} download={paper.file}>Download <Download size={16} /></a>
+            </div>
           </div>
         </header>
 
@@ -123,6 +158,13 @@ export function ResearchDetail() {
           <p className="rs-viewer-note"><ShieldCheck size={14} aria-hidden="true" /> If the viewer doesn't load in your browser, use Open PDF or Download above.</p>
         </section>
 
+        {related.length > 0 && (
+          <section className="rs-block">
+            <h2>More on {paper.topic.toLowerCase()}</h2>
+            <ul className="lib-related">{related.map((p) => <li key={p.slug}><Link to={`/research/${p.slug}`}><small>No. {p.no}</small>{p.short}</Link></li>)}</ul>
+          </section>
+        )}
+
         <nav className="rs-pager" aria-label="More from our research">
           {prev ? <Link to={`/research/${prev.slug}`}><small><ArrowLeft size={13} /> Previous · No. {prev.no}</small><strong>{prev.short}</strong></Link> : <span />}
           {next ? <Link className="next" to={`/research/${next.slug}`}><small>Next · No. {next.no} <ArrowRight size={13} /></small><strong>{next.short}</strong></Link> : <span />}
@@ -132,4 +174,3 @@ export function ResearchDetail() {
   );
 }
 
-/* ------------------------ Home page teaser section ----------------------- */

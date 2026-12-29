@@ -18,12 +18,16 @@ export type ResearchPaper = {
   keywords: readonly string[];
   evidence: string;
   sizeMb: number;
+  /** Set when a paper is not by the series lead author. */
+  author?: { name: string; role: string };
 };
 
 export const SERIES_NAME = "CAMVORY AI Technical Paper Series";
 export const SERIES_DATE = "December 2026";
 export const AUTHOR = { name: "Aashi Singh Bhadouria", role: "Head of Technology, Camvory AI, India" };
 
+export const TEAM_AUTHOR = { name: "Camvory AI Team", role: "Camvory AI, India" };
+export const authorOf = (p: ResearchPaper) => p.author ?? AUTHOR;
 export const researchTopics: ResearchTopic[] = ["Counting & tracking", "Space & behaviour", "Measurement & operations", "Privacy & trust", "Business impact", "Emerging AI"];
 
 export const researchPapers: readonly ResearchPaper[] = [
@@ -156,6 +160,126 @@ export const researchPapers: readonly ResearchPaper[] = [
     findings: ["A single mannequin detected in 30% of frames contributes 42% of reported occupancy in a zone with five true person-hours per day.", "A 0.74 auto-accept threshold yields 98.8% label precision at about 28 review minutes per 1,000 labels, against about 117 minutes for manual boxes (under stated cost assumptions).", "Reviews Grounding DINO (52.5 AP zero-shot on COCO) and YOLO-World (35.4 AP on LVIS at 52 FPS)."],
     keywords: ["open-vocabulary detection", "vision–language models", "distillation", "mannequin false positives", "edge deployment", "label efficiency"],
     evidence: "Literature review, analytical derivation and a cost model with stated assumptions",
+  },
+  {
+    slug: "shelf-availability", no: 14, file: "Camvory_Paper_14_Shelf_Availability.pdf", sizeMb: 1.6, topic: "Measurement & operations", author: TEAM_AUTHOR,
+    title: "On-Shelf Availability from Existing CCTV: Occlusion-Aware Facing Classification with Temporal Median Filtering for Retail Gap Detection",
+    short: "Spotting empty shelves from existing cameras",
+    problem: "Out-of-stock events lose sales that no transaction log records, and periodic manual audits find them late.",
+    summary: "Classifies each configured shelf facing from simple appearance features, ignores facings hidden by shoppers, and takes a temporal median before raising a restocking task.",
+    findings: ["As occluded frames rose from 20% to 60%, single-frame gap F1 fell from 94.6% to 89.3%; a five-frame median kept it at 99.7% or above.", "Facings need enough pixels: F1 was 98.6% at 16 px and 78.6% at 5 px.", "The interval between checks and the restocking time, more than further classifier accuracy, govern lost units."],
+    keywords: ["on-shelf availability", "out-of-stock detection", "temporal filtering", "occlusion", "legacy CCTV", "replenishment"],
+    evidence: "Controlled synthetic benchmark; no claim about field accuracy",
+  },
+  {
+    slug: "checkout-video-pos-alignment", no: 15, file: "Camvory_Paper_15_Checkout_Video_POS_Alignment.pdf", sizeMb: 1.3, topic: "Measurement & operations", author: TEAM_AUTHOR,
+    title: "Time-Gated Video–POS Sequence Alignment for Checkout Exception Review: Base Rates, Clock Skew and Cost-Sensitive Alert Thresholds",
+    short: "Matching checkout video with the till journal",
+    problem: "A camera sees an item cross the counter and the point-of-sale journal records a scan. Reconciling the two can surface transactions worth a second look, but both streams are noisy.",
+    summary: "Treats reconciliation as time-gated sequence alignment with clock-offset estimation. Its output can only prioritise human review and must never be treated as evidence of wrongdoing.",
+    findings: ["With 2% of transactions truly deviating, alerting on two or more unmatched events gave 17.2% precision and 52.7% recall.", "An uncorrected five-second clock offset cut precision to 2.1%; estimating it from 30 transactions restored it.", "Alignment was not more precise than a simple count difference; its value is locating the unmatched moment."],
+    keywords: ["checkout monitoring", "video analytics", "point of sale", "sequence alignment", "base-rate fallacy", "human review"],
+    evidence: "Monte Carlo simulation",
+  },
+  {
+    slug: "multi-camera-association", no: 16, file: "Camvory_Paper_16_Multi-Camera_Association.pdf", sizeMb: 1.4, topic: "Counting & tracking", author: TEAM_AUTHOR,
+    title: "Topology-Aware Multi-Camera Association: Fusing Appearance and Transit-Time Likelihoods under Global Assignment for In-Store Journey Reconstruction",
+    short: "Joining one visit across several cameras",
+    problem: "A single camera sees only part of a store, and appearance alone becomes ambiguous as traffic rises and clothing repeats.",
+    summary: "Combines an appearance likelihood ratio with transit-time likelihoods over a camera adjacency graph and solves a global assignment.",
+    findings: ["Fused association reached 88.5% F1 at ten transitions a minute, against 67.7% for appearance alone and 49.7% for transit time alone.", "A transit model learned from 300 confident matches recovered most of the benefit; one learned from 100 did not help.", "Errors compound: a five-transition journey was fully correct only 54.3% of the time."],
+    keywords: ["multi-camera tracking", "re-identification", "camera topology", "spatio-temporal priors", "Hungarian assignment", "customer journey"],
+    evidence: "Six-camera simulation",
+  },
+  {
+    slug: "live-occupancy-fusion", no: 17, file: "Camvory_Paper_17_Live_Occupancy_Fusion.pdf", sizeMb: 1.1, topic: "Counting & tracking", author: TEAM_AUTHOR,
+    title: "Drift-Corrected Live Occupancy Estimation: Kalman Fusion of Entrance Flow Counts with Camera-Based Density Snapshots",
+    short: "Live occupancy that does not drift",
+    problem: "Subtracting exits from entries accumulates every counting error, so a small imbalance between the two grows through the day.",
+    summary: "Fuses entrance counts with noisy but drift-free camera snapshots of the floor using a Kalman filter.",
+    findings: ["Counting alone had a mean absolute error of 21.7 people and snapshots alone 9.2; fusion reduced it to 3.1.", "A biased area sensor cannot be repaired by fusion: at 30% under-estimation it barely beat counting.", "For a capacity alert, fusion raised precision from 40% to 84% at 94% recall."],
+    keywords: ["occupancy estimation", "people counting", "Kalman filter", "sensor fusion", "counting drift", "capacity monitoring"],
+    evidence: "Simulation",
+  },
+  {
+    slug: "active-learning-adaptation", no: 18, file: "Camvory_Paper_18_Active_Learning.pdf", sizeMb: 1.1, topic: "Emerging AI", author: TEAM_AUTHOR,
+    title: "Label-Efficient Adaptation of Retail Detectors to New Stores: Uncertainty–Diversity Active Learning with Source Replay",
+    short: "Adapting a detector to a new store with few labels",
+    problem: "A detector that works in one store degrades in the next, and labelling every new camera is expensive.",
+    summary: "Compares random, uncertainty, diversity and hybrid sampling for choosing which frames to label, with and without replaying source data.",
+    findings: ["After 240 labels, random selection reached 93.8% average precision, uncertainty 95.8% and hybrid 95.9%.", "When only 2% of the pool was positive, uncertainty sampling reached 69.3% against 47.3% for random.", "Without replay, precision on the original store fell to 79.1%; replay kept it at 99.5%."],
+    keywords: ["active learning", "domain adaptation", "uncertainty sampling", "core-set", "replay", "annotation cost"],
+    evidence: "Feature-space simulation, not real imagery",
+  },
+  {
+    slug: "federated-multi-store-learning", no: 19, file: "Camvory_Paper_19_Federated_Learning.pdf", sizeMb: 0.3, topic: "Privacy & trust", author: TEAM_AUTHOR,
+    title: "When Does Federation Help? Federated Averaging, Proximal Regularisation and Local Fine-Tuning for Heterogeneous Multi-Store Vision Classifiers under Privacy and Bandwidth Constraints",
+    short: "When stores should learn together",
+    problem: "Federated learning lets stores train a shared model without sending footage to a central site, but a shared model is not always better than a local one.",
+    summary: "Compares local-only training, federated averaging, proximal regularisation and local fine-tuning across different stores, with differential privacy and compressed updates.",
+    findings: ["With plenty of local data, local-only training reached 90.2%, federated averaging 81.6% and federation with fine-tuning 87.5%.", "With 10 examples per store the ranking reversed: federation 79.4% against 70.4% for local training.", "Differential privacy (ε ≈ 4.8) cost about two points, and 2-bit updates matched full precision."],
+    keywords: ["federated learning", "non-IID data", "personalisation", "differential privacy", "communication compression", "edge training"],
+    evidence: "Synthetic 40-store simulation",
+  },
+  {
+    slug: "overhead-fisheye-detection", no: 20, file: "Camvory_Paper_20_Overhead_Fisheye.pdf", sizeMb: 0.9, topic: "Counting & tracking", author: TEAM_AUTHOR,
+    title: "Person Detection Geometry in Overhead Fisheye Retail Cameras: Radial Resolution, Oriented Boxes, Floor-Projection Error and Rotation Normalisation",
+    short: "Detecting people under ceiling fisheye cameras",
+    problem: "One ceiling fisheye camera covers a wide floor, but presents people at every orientation and at very different sizes.",
+    summary: "Analyses the equidistant projection model and supports it with rendering and a controlled recognition experiment.",
+    findings: ["At a 3.5 m mount, a person appears longest about 2 m from directly below and shrinks to 53 px at 10 m.", "The floor distance covered by one pixel rose from 1.1 to 10.2 cm.", "Accuracy on any orientation was 55.5% trained upright, 90.8% trained with rotations and 100% after rotating each crop upright, on simplified shapes."],
+    keywords: ["fisheye camera", "overhead view", "rotated bounding box", "camera calibration", "dewarping", "floor projection"],
+    evidence: "Geometric analysis and a synthetic task, not a deployed detector",
+  },
+  {
+    slug: "synthetic-data-recognition", no: 21, file: "Camvory_Paper_21_Synthetic_Data.pdf", sizeMb: 1.4, topic: "Emerging AI", author: TEAM_AUTHOR,
+    title: "Domain-Randomised Synthetic Imagery for In-Store Person Recognition: Factor Ablation, Feature-Distribution Distance and the Limits of the Randomisation Envelope",
+    short: "Training on synthetic images",
+    problem: "Annotated retail footage is costly and privacy-sensitive, while synthetic images are free to label.",
+    summary: "Measures which kinds of randomisation close the gap to a target domain, using a parametric image generator.",
+    findings: ["Accuracy rose from 70.1% with plain synthetic images to 98.3% with every factor randomised.", "Removing sensor effects cost 14 points, far more than removing any other factor.", "Outside the randomised ranges it fell sharply: 73% under a side occluder and 65% under a 30° rotation."],
+    keywords: ["synthetic data", "domain randomisation", "sim-to-real gap", "data augmentation", "Fréchet distance", "privacy-preserving training"],
+    evidence: "Both domains are synthetic, so results are an upper bound",
+  },
+  {
+    slug: "in-store-path-analytics", no: 22, file: "Camvory_Paper_22_Path_Analytics.pdf", sizeMb: 1.5, topic: "Space & behaviour", author: TEAM_AUTHOR,
+    title: "In-Store Path Analytics from Camera Tracks: Markov Mixture Segmentation, Initialisation Pathologies and Bias from Fragmented Trajectories",
+    short: "What shopper paths can and cannot tell you",
+    problem: "Zone-to-zone paths can show how shoppers use a store, but only if both the clustering and the tracks can be trusted.",
+    summary: "Simulates four visit types as Markov chains over eight zones and compares three ways of segmenting them.",
+    findings: ["Simple k-means on time per zone recovered the visit types well (adjusted Rand index 0.93).", "A Markov mixture did poorly from random starts (0.44) and reached 0.96 when seeded by those clusters.", "Broken tracks are damaging: a 20% break chance per step cut agreement from 0.82 to 0.14 and paths reaching the tills from 72% to 51%."],
+    keywords: ["customer journey", "path analytics", "Markov chain mixture", "trajectory clustering", "track fragmentation", "k-anonymity"],
+    evidence: "Simulation",
+  },
+  {
+    slug: "measuring-layout-changes", no: 23, file: "Camvory_Paper_23_Causal_Layout_Tests.pdf", sizeMb: 1.5, topic: "Business impact", author: TEAM_AUTHOR,
+    title: "Measuring the Effect of Store-Layout Changes on Camera-Derived Footfall: Difference-in-Differences, Synthetic Control, Placebo Inference and Statistical Power",
+    short: "Did the layout change actually work?",
+    problem: "Retailers often judge a layout or display change by comparing footfall before and after it, which also picks up weather, holidays and everything else.",
+    summary: "Compares the before-and-after habit with difference-in-differences and synthetic control across 21 simulated stores over 30 weeks.",
+    findings: ["For a true 5% lift, error was 17.9 points for before-and-after, 8.1 for difference-in-differences and 5.3 for synthetic control.", "With one treated store, a 5% lift was detected only 9% of the time.", "Single-store pilots are rarely able to support the conclusions drawn from them."],
+    keywords: ["causal inference", "difference-in-differences", "synthetic control", "placebo test", "statistical power", "retail experiments"],
+    evidence: "Monte Carlo simulation",
+  },
+  {
+    slug: "calibrated-counts", no: 24, file: "Camvory_Paper_24_Calibration_and_Conformal_Counts.pdf", sizeMb: 1.8, topic: "Measurement & operations", author: TEAM_AUTHOR,
+    title: "Calibrated Detection Confidence and Conformal Prediction Intervals for Camera-Based People Counting: Post-Hoc Scaling, Box-Size Dependence, Shift and Adaptive Coverage",
+    short: "Saying how sure a count is",
+    problem: "Occupancy and footfall are usually reported as single numbers, with no indication of how wrong they might be.",
+    summary: "Studies how to calibrate detector confidence and attach prediction intervals to per-frame person counts.",
+    findings: ["Platt scaling reduced calibration error to 1.05%, while temperature scaling did not help (4.95% against 4.72%).", "Intervals covered 90.6% by day but only 63.3% at night; an adaptive version restored 89.9%.", "Coverage guarantees need monitoring and labelled feedback."],
+    keywords: ["confidence calibration", "conformal prediction", "uncertainty quantification", "people counting", "distribution shift", "adaptive inference"],
+    evidence: "Simulation",
+  },
+  {
+    slug: "drift-detection-and-rollout", no: 25, file: "Camvory_Paper_25_Drift_Detection_and_Rollout.pdf", sizeMb: 2.2, topic: "Measurement & operations", author: TEAM_AUTHOR,
+    title: "Drift Detection and Safe Model Rollout for Camera Fleets: Image Health Statistics, Change-Point Charts, Multiplicity Control and Sequential Canary Testing",
+    short: "Catching model drift and releasing safely",
+    problem: "A video-analytics model that was accurate at installation can degrade without any error message.",
+    summary: "Studies how to notice degradation across a camera fleet and how to replace a model without taking undue risk.",
+    findings: ["No single image statistic caught all three rendered faults.", "Shared fleet variation raised false alarms from 6% to 71%; subtracting the fleet median removed the effect.", "Repeatedly peeking at a canary test promoted an equivalent model 29% of the time; a sequential test held it to 4%."],
+    keywords: ["model drift", "change-point detection", "CUSUM", "canary release", "sequential testing", "MLOps"],
+    evidence: "Rendered images and Monte Carlo simulation",
   },
 ];
 
