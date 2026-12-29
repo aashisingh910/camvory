@@ -17,7 +17,7 @@ export default function CustomerJourney() {
   return (
     <section className="section-wrap journey-section" id="process" aria-labelledby="journey-title">
       <p className="eyebrow"><span className="eyebrow-line" /> THE CUSTOMER JOURNEY</p>
-      <h2 id="journey-title" className="sp-h2">From the pavement to the point of purchase</h2>
+      <h2 id="journey-title" className="journey-title">From the pavement to<br /><em>the point of purchase.</em></h2>
       <div className="journey-wrap">
         <Suspense fallback={<p className="sp-note">Loading diagram…</p>}>
           <JourneyFlow />

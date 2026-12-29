@@ -343,9 +343,9 @@ export default function Index() {
         </div>
       </section>
 
-      <CustomerJourney />
-
       <OutcomeSections ctaHref={whatsappUrl} />
+
+      <CustomerJourney />
 
       <section className="journal-section" id="journal">
         <div className="section-wrap journal-inner">
@@ -397,7 +397,7 @@ export default function Index() {
             <p className="eyebrow"><span className="eyebrow-line" /> LET’S TALK ABOUT YOUR SPACE</p>
             <h2>See what your cameras<br /><em>could help you understand.</em></h2>
             <p className="section-description">Tell us a little about your locations and goals. Your details will be added to a WhatsApp message for you to review before you send it.</p>
-            <p className="contact-email">Prefer email? Write to <a href="mailto:priyank.bhati@camvory.ai">priyank.bhati@camvory.ai</a> or call <a href="tel:+16473919901">647-391-9901</a>.</p>
+            <p className="contact-email">Prefer email? Write to <a href="mailto:priyank.bhati@camvory.ai">priyank.bhati@camvory.ai</a> or call <a href="tel:+16473919901">+1 647-391-9901</a>.</p>
             <div className="contact-assurance"><ShieldCheck size={18} /><p>Visitor analytics are designed around anonymous counts and movement patterns, not facial recognition. Confirm site-specific privacy and retention requirements during planning.</p></div>
             <a className="contact-phone" href={quoteUrl} target="_blank" rel="noreferrer">Need pricing? <strong>Get quote</strong><ArrowUpRight size={15} /></a>
           </div>
@@ -409,7 +409,7 @@ export default function Index() {
               <label className="contact-field">Work email *<input autoComplete="email" name="email" type="email" placeholder="you@company.com" required maxLength={255} /></label>
               <label className="contact-field">Organization<input autoComplete="organization" name="organization" placeholder="Company or venue" maxLength={120} /></label>
               <label className="contact-field">Type of space *<select name="space" required defaultValue=""><option value="" disabled>Select a space</option><option>Retail store</option><option>Fashion store</option><option>Jewellery showroom</option><option>Furniture showroom</option><option>Shopping mall</option><option>Supermarket</option><option>Exhibition</option><option>Temple or public venue</option><option>Other</option></select></label>
-              <label className="contact-field">Phone (optional)<input autoComplete="tel" name="phone" type="tel" inputMode="tel" placeholder="+91 …" maxLength={20} /></label>
+              <label className="contact-field">Phone (optional)<input autoComplete="tel" name="phone" type="tel" inputMode="tel" placeholder="+1 …" maxLength={20} /></label>
               <label className="contact-field">How many locations?<select name="locations" defaultValue=""><option value="">Choose one</option><option>1 location</option><option>2–5 locations</option><option>6–20 locations</option><option>20+ locations</option></select></label>
               <label className="contact-field contact-field-wide">What would you like to understand? *<textarea name="message" placeholder="For example: visitor counts, busy periods, queues or movement between zones…" required minLength={10} maxLength={1200} rows={4} /></label>
             </div>

@@ -62,8 +62,7 @@ export function ResearchIndex() {
           <div>
             <p className="story-kicker"><BookOpen size={15} aria-hidden="true" /> OUR RESEARCH</p>
             <h1>The science behind<br /><em>every count.</em></h1>
-            <p className="rs-lede">{researchPapers.length} technical papers on tracking, camera health, privacy, queues, conversion and more. Read a summary or open the full paper.</p>
-            <p className="lib-note"><FlaskConical size={14} aria-hidden="true" /> Figures come from each paper's own experiments, many of them simulations. They are not measured field results.</p>
+            <p className="rs-lede">Technical papers on tracking, camera health, privacy, queues, conversion and more. Read a summary or open the full paper.</p>
           </div>
           <ResearchArt />
         </div>
@@ -75,7 +74,6 @@ export function ResearchIndex() {
                 <span><Icon size={17} aria-hidden="true" /></span>
                 <strong>{t}</strong>
                 <small>{about}</small>
-                <b>{researchPapers.filter((p) => p.topic === t).length} papers</b>
               </button>
             );
           })}

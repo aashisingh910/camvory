@@ -1,8 +1,10 @@
-const journeyCover = "/photos/floor-heatmap.webp";
-import { MarketingStoryPage, type MarketingStorySection } from "@/lib/marketing-story-page";
+const cover = "/photos/floor-heatmap.webp";
+import { Camera, ClipboardCheck, FlaskConical, Map, Route, Ruler, Search, Store } from "lucide-react";
+import CaseStudyPage, { type CaseStudy } from "@/components/CaseStudyPage";
 
-const sections: MarketingStorySection[] = [
+const sections: CaseStudy["sections"] = [
   {
+    icon: Route,
     heading: "The question: where does the store journey lose its thread?",
     paragraphs: [
       "In this illustrative multi-department store scenario, the operations team already knows how many visitors enter. What they do not have is a consistent picture of which areas visitors reach, where paths turn back and when checkout queues appear.",
@@ -10,6 +12,7 @@ const sections: MarketingStorySection[] = [
     ],
   },
   {
+    icon: Camera,
     heading: "Start with the camera and floor plan",
     paragraphs: [
       "The team maps entrances, selected departments and checkout areas, then reviews available CCTV views for clarity and overlap. Only camera views that are suitable for the intended measure are chosen for the pilot.",
@@ -17,6 +20,7 @@ const sections: MarketingStorySection[] = [
     ],
   },
   {
+    icon: Ruler,
     heading: "Build a baseline before changing the layout",
     paragraphs: [
       "The pilot records agreed anonymous measures over representative operating periods: entrance counts, configured zone visits, dwell patterns and observed queue conditions. The team validates selected samples before using those patterns as a baseline.",
@@ -29,6 +33,7 @@ const sections: MarketingStorySection[] = [
     ],
   },
   {
+    icon: FlaskConical,
     heading: "Turn the observation into a test",
     paragraphs: [
       "Suppose visitors repeatedly reverse direction before reaching a selected department. The team can review signage, display placement or staff coverage and test one change while continuing to observe the same configured measures.",
@@ -36,6 +41,7 @@ const sections: MarketingStorySection[] = [
     ],
   },
   {
+    icon: ClipboardCheck,
     heading: "What a real case study should report",
     paragraphs: [
       "A customer-approved result should describe the site type, time period, camera coverage, counting method, validation approach, data connections and limitations. Any operational or conversion outcome should be measured and approved for publication.",
@@ -44,20 +50,34 @@ const sections: MarketingStorySection[] = [
   },
 ];
 
+const study: CaseStudy = {
+  category: "ILLUSTRATIVE CASE STUDY · STORE JOURNEYS",
+  title: "From entrance totals to a clearer view of the store journey.",
+  introduction: "A planning scenario for a multi-department retailer asking which parts of its floor visitors reach, where they pause and where the journey turns back.",
+  imageAlt: "Store floor with an activity zone around a denim display",
+  imageCaption: "Illustrative visual: visitor paths are represented as anonymous movement patterns.",
+  notice: "Illustrative workflow only — this is not a named client deployment or a published performance result.",
+  image: cover,
+  sections,
+  closing: "Have an approved CAMVORY customer outcome to publish? A real case study should use site evidence and figures cleared by that customer.",
+  glance: [
+    [Store, "Site", "Multi-department store"],
+    [Search, "Question", "Where do journeys turn back?"],
+    [Camera, "Cameras", "Existing views that suit the measure"],
+    [Ruler, "Measures", "Entries, zone visits, dwell, queues"],
+  ],
+  flow: [
+    [Map, "Map the floor", "Entrances, departments and checkouts."],
+    [Camera, "Choose views", "Only cameras clear enough for the measure."],
+    [Ruler, "Build a baseline", "Record anonymous patterns and check samples."],
+    [FlaskConical, "Test one change", "Signage, display or staff coverage."],
+    [ClipboardCheck, "Review", "Compare equivalent time windows."],
+  ],
+  diagram: { scene: 4, title: "Store journey", caption: "Illustration: routes from the door through departments to the till, including a visit that leaves without buying." },
+  checklist: { title: "What a real case study should state", items: ["Site type", "Time period", "Camera coverage", "Counting method", "Validation approach", "Data connections", "Limitations", "Customer approval"] },
+  other: { to: "/case-studies/public-space-flow", label: "Next scenario: public-space flow" },
+};
+
 export default function StoreJourneyCaseStudy() {
-  return (
-    <MarketingStoryPage
-      category="ILLUSTRATIVE CASE STUDY · STORE JOURNEYS"
-      title="From entrance totals to a clearer view of the store journey."
-      introduction="A planning scenario for a multi-department retailer asking which parts of its floor visitors reach, where they pause and where the journey turns back."
-      image={journeyCover}
-      imageAlt="Store floor with an activity zone around a denim display"
-      imageWidth={1344}
-      imageHeight={756}
-      imageCaption="Illustrative visual: visitor paths are represented as anonymous movement patterns."
-      notice="Illustrative workflow only — this is not a named client deployment or a published performance result."
-      sections={sections}
-      closing={<p>Have an approved CAMVORY customer outcome to publish? A real case study should use site evidence and figures cleared by that customer.</p>}
-    />
-  );
+  return <CaseStudyPage study={study} />;
 }

@@ -1,8 +1,10 @@
-const accuracyCover = "/pages/21.png";
-import { MarketingStoryPage, type MarketingStorySection } from "@/lib/marketing-story-page";
+const cover = "/pages/21.png";
+import { Camera, Cctv, ClipboardCheck, Gauge, Repeat, Ruler, Scale, Search, ShieldCheck, Users } from "lucide-react";
+import CaseStudyPage, { type CaseStudy } from "@/components/CaseStudyPage";
 
-const sections: MarketingStorySection[] = [
+const sections: CaseStudy["sections"] = [
   {
+    icon: Gauge,
     heading: "There is no single accuracy figure for every store",
     paragraphs: [
       "A counter performs within a particular view, under particular conditions. Entry layout, camera angle, lighting, traffic density, overlap, obstructions and the analytics configuration all matter.",
@@ -10,6 +12,7 @@ const sections: MarketingStorySection[] = [
     ],
   },
   {
+    icon: Scale,
     heading: "Infrared counters and video analytics answer different questions",
     paragraphs: [
       "A well-placed infrared counter may be a dependable and simple choice for a narrow entrance count. Camera-based analytics can use supported views to explore additional context such as configured zones, dwell patterns or movement through a store.",
@@ -17,6 +20,7 @@ const sections: MarketingStorySection[] = [
     ],
   },
   {
+    icon: Search,
     heading: "Check the details that change a count",
     paragraphs: [
       "Before selecting a method, walk the entrance and sales floor at different times of day. Look for groups entering shoulder to shoulder, children near adults, reflections, queues that cover a counting line, carts, display changes and blind spots.",
@@ -30,6 +34,7 @@ const sections: MarketingStorySection[] = [
     ],
   },
   {
+    icon: ClipboardCheck,
     heading: "Validate patterns, not just a single moment",
     paragraphs: [
       "A short manual comparison can reveal a misaligned line or a missed direction. Repeat the check at representative busy periods, document the counting rules and make sure entry, exit and group scenarios are interpreted consistently.",
@@ -37,6 +42,7 @@ const sections: MarketingStorySection[] = [
     ],
   },
   {
+    icon: Cctv,
     heading: "Use existing CCTV as a starting point—not an assumption",
     paragraphs: [
       "An existing IP camera or NVR may offer a supported stream without changing the camera itself. Access, camera make and model, stream quality, network rules and field of view still need review for each location.",
@@ -44,6 +50,7 @@ const sections: MarketingStorySection[] = [
     ],
   },
   {
+    icon: ShieldCheck,
     heading: "Keep the pilot measurable and privacy-aware",
     paragraphs: [
       "Define the question, selected entrances and zones, validation sample, people who can see results, retention period and response process before a trial. Use anonymous aggregate counts when individual identification is not required.",
@@ -52,19 +59,35 @@ const sections: MarketingStorySection[] = [
   },
 ];
 
+const guide: CaseStudy = {
+  category: "RETAIL FIELD GUIDE · COUNTING ACCURACY",
+  title: "A footfall count is only as good as the view behind it.",
+  introduction: "A practical look at how camera angle, crowd conditions and validation affect people counting—and where existing CCTV analytics and dedicated sensors each fit.",
+  imageAlt: "A furniture showroom entrance with ceiling cameras and overlays showing entries, exits and browsing zones.",
+  imageCaption: "Evaluate the actual camera view and traffic conditions—not just a generic accuracy claim.",
+  image: cover,
+  sections,
+  closing: "For a meaningful comparison, test the counting method against the entrance and traffic conditions you actually operate.",
+  notice: "No single accuracy figure applies to every store. Measure it on your own site and traffic.",
+  glance: [
+    [Users, "For", "Teams comparing counting methods"],
+    [Search, "Question", "How accurate will it be here?"],
+    [Scale, "Compare", "Camera analytics and door sensors"],
+    [Ruler, "Check", "Samples at quiet and busy times"],
+  ],
+  headings: { flow: ["HOW TO TEST", "Checking a count,", "step by step."], detail: ["THE GUIDE", "What changes a", "count."] },
+  flow: [
+    [Search, "Walk the site", "Look at the entrance at different times of day."],
+    [Camera, "Pick the view", "Clean and unobstructed for every entrance."],
+    [ClipboardCheck, "Agree the rules", "How entries, exits and groups are counted."],
+    [Gauge, "Sample and compare", "System output against a manual count."],
+    [Repeat, "Check again", "After camera, lighting or layout changes."],
+  ],
+  diagram: { scene: 2, title: "Keeping views healthy", caption: "Illustration: camera views watched for blur, blockage and movement, with one flagged for checking." },
+  checklist: { title: "What an accuracy claim should state", items: ["Location checked", "Measure checked", "Periods sampled", "Validation method", "Camera view used", "Traffic conditions", "Known limitations", "Date of last check"] },
+  other: { to: "/insights/footfall-counting-guide", label: "Next guide: footfall counting" },
+};
+
 export default function FootfallAccuracyGuide() {
-  return (
-    <MarketingStoryPage
-      category="RETAIL FIELD GUIDE · COUNTING ACCURACY"
-      title="A footfall count is only as good as the view behind it."
-      introduction="A practical look at how camera angle, crowd conditions and validation affect people counting—and where existing CCTV analytics and dedicated sensors each fit."
-      image={accuracyCover}
-      imageAlt="A furniture showroom entrance with ceiling cameras and overlays showing entries, exits and browsing zones."
-      imageWidth={1344}
-      imageHeight={756}
-      imageCaption="Evaluate the actual camera view and traffic conditions—not just a generic accuracy claim."
-      sections={sections}
-      closing={<p>For a meaningful comparison, test the counting method against the entrance and traffic conditions you actually operate.</p>}
-    />
-  );
+  return <CaseStudyPage study={guide} />;
 }

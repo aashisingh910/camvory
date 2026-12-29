@@ -6,7 +6,7 @@ import { submitEnquiry } from "@/lib/api";
 
 const WA = "16473919901";
 const EMAIL = "priyank.bhati@camvory.ai";
-const PHONE_TEXT = "647-391-9901";
+const PHONE_TEXT = "+1 647-391-9901";
 const PHONE_TEL = "+16473919901";
 
 function Shell({ children }: { children: ReactNode }) {

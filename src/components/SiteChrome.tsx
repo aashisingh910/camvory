@@ -157,6 +157,7 @@ export function SiteFooter() {
             <li><img src="/badges/g2-fastest-implementation.webp" alt="G2 Spring 2025: Fastest Implementation" loading="lazy" /></li>
             <li><img src="/badges/goodfirms-ai.webp" alt="Goodfirms: Top Artificial Intelligence Company" loading="lazy" /></li>
             <li><img src="/badges/iso-27001.webp" alt="ISO 27001 certified" loading="lazy" /></li>
+            <li><img src="/badges/soc2-type2.jpg" alt="SOC 2 Type 2" loading="lazy" /></li>
           </ul>
             </div>
             <nav className="footer-col" aria-label="Platform">
@@ -186,7 +187,7 @@ export function SiteFooter() {
               <a href={quoteUrl} target="_blank" rel="noreferrer"><FileText size={15} aria-hidden="true" /> Get quote</a>
               <a href={whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={15} aria-hidden="true" /> WhatsApp us</a>
               <a className="footer-hl" href="mailto:priyank.bhati@camvory.ai"><Mail size={15} aria-hidden="true" /> priyank.bhati@camvory.ai</a>
-              <a className="footer-hl" href="tel:+16473919901"><Phone size={15} aria-hidden="true" /> 647-391-9901</a>
+              <a className="footer-hl" href="tel:+16473919901"><Phone size={15} aria-hidden="true" /> +1 647-391-9901</a>
               <span className="footer-co"><Building2 size={15} aria-hidden="true" /> CAMVORY AI INC.</span>
               <Link to="/contact"><Send size={15} aria-hidden="true" /> Send an enquiry</Link>
             </div>
